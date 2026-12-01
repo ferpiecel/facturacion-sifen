@@ -354,7 +354,7 @@ export function createReprocessReceivedDocument(deps: ReprocessReceivedDocumentD
     await repository.saveExtraction(tenantId, {
       document: final.document,
       expectedVersion: extracting.version,
-      header: { ...sifenXmlHeader(parsed), extractionErrorCode: null },
+      header: { ...sifenXmlHeader(parsed, 'sifen_xml'), extractionErrorCode: null },
       items: parsed.items.map(sifenXmlItem),
       confidences: CONFIDENCE_FIELDS.map(sifenXmlConfidence),
       ...(final.event === null ? {} : { events: { types: [final.event], at } }),

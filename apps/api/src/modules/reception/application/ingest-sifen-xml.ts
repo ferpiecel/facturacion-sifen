@@ -145,7 +145,7 @@ export class IngestSifenXml {
 
     const result = await repository.create(tenantId, {
       document: final.document,
-      header: sifenXmlHeader(parsed),
+      header: sifenXmlHeader(parsed, source),
       items: parsed.items.map(sifenXmlItem),
       confidences: CONFIDENCE_FIELDS.map(sifenXmlConfidence),
       artifact,
@@ -202,7 +202,15 @@ export function sifenXmlFailureCode(error: unknown): string | null {
   return null;
 }
 
-export function sifenXmlHeader(parsed: ParsedSifenDocument): ReceivedDocumentHeaderInput {
+/**
+ * `approved` is a claim about SIFEN, so only bytes obtained from eKuatia can make it: an uploaded
+ * XML is unauthenticated (its `dProtAut` is just text; signature verification is debt D-11), so it
+ * keeps the protocol number but reports `unknown`.
+ */
+export function sifenXmlHeader(
+  parsed: ParsedSifenDocument,
+  source: 'sifen_xml' | 'ekuatia_cdc',
+): ReceivedDocumentHeaderInput {
   const { issuer, receiver, totals } = parsed;
   const vat5 = Decimal.parse(totals.vat5);
   const vat10 = Decimal.parse(totals.vat10);
@@ -231,7 +239,8 @@ export function sifenXmlHeader(parsed: ParsedSifenDocument): ReceivedDocumentHea
     totalVat: vat5.ok && vat10.ok ? vat5.value.add(vat10.value).toString() : null,
     totalAmount: totals.total,
     totalPyg: parsed.currency === 'PYG' ? totals.total : null,
-    sifenStatus: parsed.authorizationProtocol === null ? 'unknown' : 'approved',
+    sifenStatus:
+      source === 'ekuatia_cdc' && parsed.authorizationProtocol !== null ? 'approved' : 'unknown',
     sifenProtocolNumber: parsed.authorizationProtocol,
     rawData: parsed,
   };

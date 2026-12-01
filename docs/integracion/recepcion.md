@@ -206,6 +206,7 @@ Para **sincronizar de forma incremental**, guarde el mayor `updated_at` que vio 
 
 - Cabecera: `status`, `source`, `version`, `needs_review`, `needs_review_reasons`, `is_own_receiver`, `extraction_error_code`, `extraction_attempts`, `confidence_overall`, `document_type`, `cdc`, `timbrado`, `series`, `establishment_code`, `expedition_point_code`, `document_sequence`, `document_number`, `issued_on`, `currency`, `exchange_rate`.
 - Bloques `issuer`, `receiver`, `payment` y `totals` (los mismos nombres que acepta `PATCH`), más `sifen` (`status`, `authorized_at`, `protocol_number`).
+- `sifen.status` es `approved` solo cuando el XML lo obtuvo la plataforma de eKuatia (`source: "ekuatia_cdc"`). Un XML subido por el integrador (`source: "sifen_xml"`) conserva `sifen.protocol_number` tal como viene, pero informa `sifen.status: "unknown"`: nada en la subida prueba la autorización (la verificación de la firma está pendiente, deuda D-11). Los documentos subidos antes de este cambio que ya figuraban como `approved` **no se migran**.
 - `items[]`, sin los ítems eliminados (ver [eliminar ítems](#eliminar-ítems)).
 - `field_confidences[]`: `field`, `confidence`, `extracted_value`, `corrected_value`, `corrected_by`, `corrected_at`.
 - Trazabilidad: `confirmed_at`, `confirmed_by`, `corrected_at`, `corrected_by` (última corrección; el historial completo está en el registro de auditoría de la plataforma), `created_at`, `updated_at`.

@@ -266,6 +266,22 @@ describe('IngestSifenXml', () => {
     expect(result.events).toEqual(['reception.document.confirmed']);
   });
 
+  it('reports approved only for XML fetched from eKuatia, never for an upload (R8.2 F4)', async () => {
+    const uploaded = new Harness();
+    await run(uploaded);
+    expect(uploaded.first.header?.sifenStatus).toBe('unknown');
+    expect(uploaded.first.header?.sifenProtocolNumber).toBe('123');
+
+    const fetched = new Harness();
+    await fetched.useCase.execute({ tenantId: TENANT, xml: XML, source: 'ekuatia_cdc' });
+    expect(fetched.first.header?.sifenStatus).toBe('approved');
+
+    const noProtocol = new Harness();
+    noProtocol.parseResult = parsedDoc({ authorizationProtocol: null });
+    await noProtocol.useCase.execute({ tenantId: TENANT, xml: XML, source: 'ekuatia_cdc' });
+    expect(noProtocol.first.header?.sifenStatus).toBe('unknown');
+  });
+
   it('defaults the source to sifen_xml', async () => {
     const h = new Harness();
     await run(h);

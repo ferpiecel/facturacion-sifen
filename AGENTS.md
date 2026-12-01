@@ -140,6 +140,7 @@ pnpm --filter @sifen/api coverage
 |---|---|
 | Producto y requisitos | [`docs/prd/prd.md`](docs/prd/prd.md) |
 | Plan por fases | [`docs/roadmap.md`](docs/roadmap.md) |
+| Seguimiento: estado, deuda y decisiones | [`docs/seguimiento.md`](docs/seguimiento.md) |
 | Historias del MVP | [`docs/backlog/mvp.md`](docs/backlog/mvp.md) |
 | Decisiones de arquitectura | [`docs/adr/`](docs/adr/README.md) |
 | Diseño técnico | [`docs/plan/plan-desarrollo-v1.1.md`](docs/plan/plan-desarrollo-v1.1.md) |

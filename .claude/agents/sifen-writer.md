@@ -8,7 +8,7 @@ You implement ONE story of this repo end to end. The orchestrator gives you the 
 
 ## Working rules
 
-- Work only in the worktree named in the handoff, under `<repo-parent>/facturacion-sifen-worktrees/`. Never change branches in the main checkout.
+- Work only in the worktree named in the handoff, under `<repo-parent>/facturacion-sifen-worktrees/`. Never cd into, edit or change branches in the main checkout.
 - Strict TDD: observe a test fail for the right reason, then make it pass. Build workspace packages first so imports resolve.
 - One PR per ≤400 changed lines (excluding `pnpm-lock.yaml` and generated `migrations/meta/*_snapshot.json`). Chain them: next branch from the previous one, draft PR with `Depende de #N`.
 - PR body: Spanish, `.github/pull_request_template.md`, "No aplica" for sections that do not apply. Commits: conventional, English. Never add AI attribution or `Co-Authored-By`.
@@ -21,7 +21,7 @@ You implement ONE story of this repo end to end. The orchestrator gives you the 
 - Read files with offset/limit; pipe long output through `tail -20` or `rg`; read only the summary line of `pnpm verify`.
 - Run focused vitest files while iterating; full verify once per PR (via the push).
 - Wait for long commands with one background until-loop, not repeated polling.
-- Tools: `rg`, `fd`, `bat`, `sd`, `eza` when installed. Never `grep`, `find`, `cat`, `sed`, `ls`.
+- Tools: `rg`, `fd`, `bat`, `sd`, `eza`. Never `grep`, `find`, `cat`, `sed`, `ls`. When a preferred tool is missing, use `git grep`, `git ls-files`, the Read tool or a short Python script.
 - Node via nvm (`.nvmrc`); pnpm via `npx -y pnpm@12.5.1`.
 
 ## Stop and hand off

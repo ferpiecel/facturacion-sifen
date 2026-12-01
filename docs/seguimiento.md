@@ -35,7 +35,7 @@ La recepción de documentos no figura en el roadmap original. El dueño la prior
 
 | ID | Deuda | Origen |
 |---|---|---|
-| D-01 | Unas 25 casillas sin marcar en `odd/tasks/` parecen hechas según el historial; hay que auditarlas una por una | Mapa del 2026-12-01 |
+| D-01 | Hay 52 casillas sin marcar en 22 archivos de `odd/tasks/`; varias parecen hechas según el historial y hay que auditarlas una por una | Mapa del 2026-12-01 |
 | D-02 | Con BullMQ real `already_queued` no se detecta: un POST repetido para el mismo CDC gasta otro cupo. Falta una prueba con Redis real | #426 |
 | D-03 | Sin prueba de concurrencia de las tablas de cupo contra Postgres real | #426 |
 | D-04 | El cupo no se devuelve si el trabajo falla antes de resolver, y `releaseByDay` descarta errores sin registrarlos | #426 |
@@ -49,7 +49,7 @@ La recepción de documentos no figura en el roadmap original. El dueño la prior
 
 ## Decisiones
 
-Decisiones de producto y técnicas que no justifican un ADR propio.
+Decisiones de producto y técnicas que no justifican un ADR propio. Las del dueño se tomaron en la conversación de trabajo y su efecto quedó en los PRs #426 a #428.
 
 | Fecha | Decisión | Quién |
 |---|---|---|

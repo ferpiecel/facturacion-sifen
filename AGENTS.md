@@ -113,6 +113,7 @@ Invariantes. Si un cambio no puede respetarlas, se frena y se consulta.
 - Reglas de oro (rama por tarea, PR a `main` con revisión, commits convencionales, 400 líneas por PR): [`CLAUDE.md`](CLAUDE.md).
 - Desarrollo orgánico (ODD) por defecto: el trabajo sustancial lleva un documento de tareas en [`odd/tasks/`](odd/tasks/). SDD (specs y cambios en [`openspec/`](openspec/)) solo cuando se pide explícitamente.
 - Una decisión de arquitectura nueva se registra como ADR ([ADR-0001](docs/adr/0001-registrar-decisiones-con-adr.md)); no se edita un ADR aceptado, se enmienda o se reemplaza con otro.
+- Un PR que abre o cierra deuda, o que toma una decisión sin ADR, actualiza [`docs/seguimiento.md`](docs/seguimiento.md) (convención).
 
 ## Comandos
 
@@ -140,6 +141,7 @@ pnpm --filter @sifen/api coverage
 |---|---|
 | Producto y requisitos | [`docs/prd/prd.md`](docs/prd/prd.md) |
 | Plan por fases | [`docs/roadmap.md`](docs/roadmap.md) |
+| Seguimiento: estado, deuda y decisiones | [`docs/seguimiento.md`](docs/seguimiento.md) |
 | Historias del MVP | [`docs/backlog/mvp.md`](docs/backlog/mvp.md) |
 | Decisiones de arquitectura | [`docs/adr/`](docs/adr/README.md) |
 | Diseño técnico | [`docs/plan/plan-desarrollo-v1.1.md`](docs/plan/plan-desarrollo-v1.1.md) |

@@ -2,6 +2,8 @@
 
 Este documento reemplaza la §16 del [plan técnico](plan/plan-desarrollo-v1.1.md). El alcance de cada release está en el [PRD](prd/prd.md) (etiquetas de release en RF) y el detalle del MVP en el [backlog](backlog/mvp.md).
 
+El estado vivo, los bloqueos, la deuda y las decisiones están en [`seguimiento.md`](seguimiento.md). La recepción de documentos, que no estaba en el plan original, se sigue ahí y en [`odd/tasks/reception.md`](../odd/tasks/reception.md).
+
 ## Resumen
 
 | Release | Fases | Duración estimada | Acumulado | Qué significa |
